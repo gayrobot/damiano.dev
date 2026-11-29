@@ -1,0 +1,90 @@
+// Demos shown on /work. A typed list, not a content collection: /work is one
+// page, and a collection would need its own list and detail pages and a nav
+// entry. `parseDemos` runs when this file is imported, so a bad entry fails the
+// build (and tests/demos.test.mjs feeds it bad entries directly).
+// To add a demo, add one object to `entries` below.
+
+export type DemoStatus = 'live' | 'replay' | 'in-build' | 'real-system';
+
+// No "planned" on purpose: a demo is listed once something exists.
+export const demoStatuses = ['live', 'replay', 'in-build', 'real-system'] as const satisfies readonly DemoStatus[];
+
+// Status labels are text on the page, never colour alone.
+export const statusLabels: Record<DemoStatus, string> = {
+  live: 'Live',
+  replay: 'Replay',
+  'in-build': 'In build',
+  'real-system': 'Real system',
+};
+
+export interface Demo {
+  id: string;
+  name: string;
+  summary: string; // one line
+  proves: string; // one line
+  status: DemoStatus;
+  real: string[];
+  simulated: string[]; // empty for real-system
+  links: { try?: string; repo?: string; writeup?: string; project?: string };
+  stack: string[];
+}
+
+const linkKeys = ['try', 'repo', 'writeup', 'project'] as const;
+const demoKeys = ['id', 'name', 'summary', 'proves', 'status', 'real', 'simulated', 'links', 'stack'];
+
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isLine = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '' && !/[\r\n]/.test(v);
+const isStringList = (v: unknown): v is string[] => Array.isArray(v) && v.every(isLine);
+
+/** Checks every entry and throws one error listing all problems. */
+export function parseDemos(input: unknown): Demo[] {
+  if (!Array.isArray(input)) throw new Error('demos: expected a list');
+  const problems: string[] = [];
+  const seen = new Set<string>();
+
+  input.forEach((d, i) => {
+    const where = isObject(d) && typeof d.id === 'string' ? `demos[${i}] (${d.id})` : `demos[${i}]`;
+    const bad = (msg: string) => problems.push(`${where}: ${msg}`);
+    if (!isObject(d)) return bad('not an object');
+
+    for (const key of Object.keys(d)) if (!demoKeys.includes(key)) bad(`unknown field "${key}"`);
+
+    if (typeof d.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.id)) bad('id must be lowercase-kebab-case');
+    else if (seen.has(d.id)) bad('duplicate id');
+    else seen.add(d.id);
+
+    for (const key of ['name', 'summary', 'proves'] as const) {
+      if (!isLine(d[key])) bad(`${key} must be one non-empty line`);
+    }
+
+    const status = d.status;
+    if (!demoStatuses.includes(status as DemoStatus)) {
+      bad(`status must be one of ${demoStatuses.join(', ')} (got ${JSON.stringify(status)})`);
+    }
+
+    if (!isStringList(d.real) || d.real.length === 0) bad('real must list at least one thing');
+    if (!isStringList(d.simulated)) bad('simulated must be a list of strings');
+    else if (status === 'real-system' && d.simulated.length > 0) bad('a real-system demo has nothing simulated');
+    else if (status !== 'real-system' && d.simulated.length === 0) bad('simulated is empty; use status real-system');
+
+    if (!isStringList(d.stack)) bad('stack must be a list of strings');
+
+    if (!isObject(d.links)) bad('links must be an object (use {} for none)');
+    else {
+      for (const [key, value] of Object.entries(d.links)) {
+        if (!(linkKeys as readonly string[]).includes(key)) bad(`unknown link "${key}"`);
+        else if (typeof value !== 'string') bad(`links.${key} must be a string`);
+        else if (key === 'project' ? !/^\/[a-z0-9/-]*$/.test(value) : !/^https:\/\/\S+$/.test(value)) {
+          bad(`links.${key} must be ${key === 'project' ? 'a site path starting with /' : 'an https URL'}`);
+        }
+      }
+    }
+  });
+
+  if (problems.length > 0) throw new Error(`Invalid demo data:\n  ${problems.join('\n  ')}`);
+  return input as Demo[];
+}
+
+const entries: Demo[] = [];
+
+export const demos: Demo[] = parseDemos(entries);
