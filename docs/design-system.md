@@ -28,7 +28,7 @@ Small, token-based, no framework. Plain CSS plus a few Astro components. Later s
 ## Styles
 
 - `src/styles/global.css`: element defaults, the rail (`body::before`, masked by `public/rail-mask.svg` so `--color-rail` sets its color), `.container` (and `.container--wide`, `.container--article`), `.label` (mono marker), the skip link, print rules (`.no-print` hides an element on paper).
-- `src/styles/components.css`: every component's styles, class-based, in one file. Components carry no `<style>` blocks. Useful classes for pages: `.prose` (reading column for Markdown), `.button` (gold) and `.button--accent` (magenta), `.back` (mono back link), `.resume` (section heads get a trailing colon, `.school` for school names), and `.transcript` (a shared chat inside a musing: session lanes, `<details class="t-msg">` for expandable messages, `<mark class="t-edit">` for passages edited for sharing; see the comment in `components.css`).
+- `src/styles/components.css`: every component's styles, class-based, in one file. Components carry no `<style>` blocks. Useful classes for pages: `.prose` (reading column for Markdown), `.button` (gold) and `.button--accent` (magenta), `.back` (mono back link), `.resume` (section heads get a trailing colon, `.school` for school names),, the `/work` page's `.work-section` (a section with a ruled `h2`), `.columns` (two blocks side by side, stacked under 52rem) and `.entry--static` (an `.entry-list` row that isn't a link, for numbered steps or rows with their own buttons in `.actions`), and `.transcript` (a shared chat inside a musing: session lanes, `<details class="t-msg">` for expandable messages, `<mark class="t-edit">` for passages edited for sharing; see the comment in `components.css`).
 
 ## Components (`src/components/`)
 
