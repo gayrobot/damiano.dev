@@ -240,6 +240,12 @@ a.tile:hover .tile-title { color: var(--color-accent); }
 
 /* ---------- Home: featured entries under the grid ---------- */
 .featured { margin-top: var(--space-12); }
+/* Band: a full-width row of the grid between the hero and the section tiles,
+   routing to /work. Buttons sit in .work-actions. */
+.tile--band { min-height: auto; justify-content: flex-start; gap: var(--space-3); }
+.tile--band > p { margin: 0; }
+.tile--band .band-text { font-size: var(--text-lg); max-width: var(--measure-article); }
+.tile--band .work-actions { margin-top: var(--space-3); }
 .featured h2.label { margin: 0 0 var(--space-4); }
 
 /* ---------- Detail pages ---------- */
@@ -251,6 +257,30 @@ a.tile:hover .tile-title { color: var(--color-accent); }
 .button--accent { background: var(--color-accent); color: var(--color-on-accent); }
 .button--accent:hover { background: var(--color-accent-hover); color: var(--color-on-accent); }
 .resume .page-header .meta { margin: var(--space-2) 0 0; }
+
+/* ---------- Work page (/work) ----------
+   .work-section: a page section with a ruled h2, like .prose headings.
+   .columns: two blocks side by side, stacked under 52rem.
+   .entry--static: an entry-list row that isn't a link (numbered steps, demos),
+   so it has no hover and can hold its own buttons in .actions. */
+.work-section { margin-top: var(--space-12); }
+.work-section > h2 { margin-top: 0; padding-top: var(--space-3); border-top: var(--rule-heavy) solid var(--color-rule); }
+.work-section > p, .work-section > ul, .work-model { max-width: var(--measure-article); }
+.work-section .actions, .work-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.work-section .actions .button, .work-actions .button { gap: var(--space-2); }
+a.button[href^='mailto:'] { text-transform: none; letter-spacing: normal; }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+.columns h3 { margin-top: 0; }
+.columns dt { font-weight: var(--weight-medium); }
+.columns dd { margin: 0 0 var(--space-4); color: var(--color-text-muted); }
+.entry--static:hover { background: none; }
+.entry--static > * { grid-column: 2; margin: 0; }
+.entry--static h3 { font-size: var(--text-lg); }
+.entry--static > p + p { margin-top: var(--space-2); }
+.entry--static > .actions { margin-top: var(--space-4); }
+@media (max-width: 52rem) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* ---------- Transcript: a shared chat inside a musing ----------
    Raw HTML in Markdown. Wrap in <div class="transcript">. Lanes: .t-lane (main

@@ -12,7 +12,7 @@ The site is the fixture. **The real project is the harness**: the pipeline, chec
 
 | Area | Decision | Notes |
 |---|---|---|
-| Domain | `damiano.dev`, registered at Squarespace | Registration stays at Squarespace. No email on the domain. |
+| Domain | `damiano.dev`, registered at Squarespace | Registration stays at Squarespace. Public contact email: `hi@damiano.dev` (Skylar, 2026-11-29; replaces "no email on the domain"). |
 | DNS | Move to Cloudflare (nameserver change at Squarespace) | Required: Workers can't serve custom domains on zones Cloudflare doesn't manage. `.dev` is HSTS-preloaded, so HTTPS only. |
 | Hosting | Cloudflare Workers with static assets | Not Pages. Static asset requests are free. Account is active; sign-in is Google OAuth with a passkey. |
 | `www` | 301 redirect to `damiano.dev` | Set in Cloudflare, not in the repo: `www` is a custom domain on the Worker, which creates its DNS record, and a Redirect Rule sends it to the apex, keeping the path and query. Without these, `www` falls through to the preview URL wildcard and shows Cloudflare's "nothing here yet" page. |
@@ -59,7 +59,7 @@ Built one at a time, each as its own PR:
 - Each check is its own workflow in `.github/workflows/` (`ci`, `content`, `links`, `lighthouse`, `preview`) so PRs for new checks don't conflict. Configs live in `harness/` (`content-lint.yml`, `privacy.yml`) and `lighthouserc.json`.
 - Required checks on `main`: `build` and `privacy-gate`. The rest are advisory.
 - Path filtering for `build` and `deploy` happens inside the job, not with `on.paths`, so the required `build` check always reports. Non-required workflows use plain `paths`.
-- The privacy gate's specific terms live in the `PRIVACY_DENYLIST` secret (the repo is public). `harness/privacy.yml` allowlists the site's own `https://github.com/gayrobot/` URLs and the public email.
+- The privacy gate's specific terms live in the `PRIVACY_DENYLIST` secret (the repo is public). `harness/privacy.yml` allowlists the site's own `https://github.com/gayrobot/` URLs and the public emails.
 - Preview deploys use the `preview` GitHub environment, with its own Cloudflare token separate from `production`. Preview URLs must stay switched on for the Worker.
 - Lesson: don't stack PRs. A PR stacked on an unmerged branch can "merge" into that branch and never reach `main`.
 

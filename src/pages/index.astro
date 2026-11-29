@@ -7,6 +7,7 @@ import Monogram from '../components/Monogram.astro';
 import Spec from '../components/Spec.astro';
 import Tile from '../components/Tile.astro';
 import { nav } from '../data/nav';
+import { demos } from '../data/demos';
 import portrait from '../assets/skylar-dj.jpg';
 
 const featured = (await getCollection('projects', (p) => p.data.featured)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -16,6 +17,11 @@ const items = featured.map((p) => ({
   summary: p.data.summary,
   meta: `${p.data.status} · ${p.data.date.getUTCFullYear()}`,
 }));
+
+// The band under the hero routes to /work. The count comes from the demo data.
+const email = 'hi@damiano.dev';
+const live = demos.filter((d) => d.status === 'live').length;
+const liveLabel = `${live} live demo${live === 1 ? '' : 's'}`;
 
 // One tile per section, numbered to match its place in the nav.
 const tiles = nav
@@ -61,6 +67,14 @@ const spec = [
           class="portrait"
         />
       </div>
+    </div>
+    <div class="tile tile--full tile--band">
+      <p class="label">Work · {liveLabel}</p>
+      <p class="band-text">I help IT teams put agents to work where they belong, with governance that holds.</p>
+      <p class="actions work-actions">
+        <a class="button button--accent" href="/work">See the work <span aria-hidden="true">→</span></a>
+        <a class="button" href={`mailto:${email}`}>{email}</a>
+      </p>
     </div>
     <div class="tile-row">
       {tiles.map((t) => (
