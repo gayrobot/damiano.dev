@@ -53,8 +53,13 @@ const linkLabels: [keyof Demo['links'], string][] = [
   ['writeup', 'Write-up'],
   ['repo', 'Repo'],
 ];
+// A replay can be watched, not tried.
 const linksFor = (demo: Demo) =>
-  linkLabels.flatMap(([key, label]) => (demo.links[key] ? [{ href: demo.links[key]!, label }] : []));
+  linkLabels.flatMap(([key, label]) =>
+    demo.links[key]
+      ? [{ href: demo.links[key]!, label: key === 'try' && demo.status === 'replay' ? 'Watch the replays' : label }]
+      : [],
+  );
 const list = (items: string[]) => (items.length ? items.join(', ') : 'none');
 ---
 
@@ -123,7 +128,7 @@ const list = (items: string[]) => (items.length ? items.join(', ') : 'none');
   <section class="work-section" id="demos" aria-labelledby="demos-heading">
     <h2 id="demos-heading">Demos</h2>
     <p>
-      Said plainly: the helpdesk agent acts on no real system. The lifecycle agent acts on mocks. netstack is the
+      Said plainly: the helpdesk agent acts on no real system. The lifecycle agent's replays run against mocks, with no model in them. netstack is the
       only one on real infrastructure, and it's a home network.
     </p>
     <ul class="entry-list">
