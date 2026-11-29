@@ -252,6 +252,30 @@ a.tile:hover .tile-title { color: var(--color-accent); }
 .button--accent:hover { background: var(--color-accent-hover); color: var(--color-on-accent); }
 .resume .page-header .meta { margin: var(--space-2) 0 0; }
 
+/* ---------- Work page (/work) ----------
+   .work-section: a page section with a ruled h2, like .prose headings.
+   .columns: two blocks side by side, stacked under 52rem.
+   .entry--static: an entry-list row that isn't a link (numbered steps, demos),
+   so it has no hover and can hold its own buttons in .actions. */
+.work-section { margin-top: var(--space-12); }
+.work-section > h2 { margin-top: 0; padding-top: var(--space-3); border-top: var(--rule-heavy) solid var(--color-rule); }
+.work-section > p, .work-section > ul, .work-model { max-width: var(--measure-article); }
+.work-section .actions, .page-header .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.work-section .actions .button, .page-header .actions .button { gap: var(--space-2); }
+.work-section a.button[href^='mailto:'] { text-transform: none; letter-spacing: normal; }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+.columns h3 { margin-top: 0; }
+.columns dt { font-weight: var(--weight-medium); }
+.columns dd { margin: 0 0 var(--space-4); color: var(--color-text-muted); }
+.entry--static:hover { background: none; }
+.entry--static > * { grid-column: 2; margin: 0; }
+.entry--static h3 { font-size: var(--text-lg); }
+.entry--static > p + p { margin-top: var(--space-2); }
+.entry--static > .actions { margin-top: var(--space-4); }
+@media (max-width: 52rem) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------- Transcript: a shared chat inside a musing ----------
    Raw HTML in Markdown. Wrap in <div class="transcript">. Lanes: .t-lane (main
    session) and .t-lane.t-side (a forked side session). Long messages go in

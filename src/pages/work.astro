@@ -1,0 +1,171 @@
+---
+// /work: what Skylar does in IT and AI, how an engagement works, and the demos.
+// One page, not a collection. Demos come from src/data/demos.ts.
+// Not in the nav yet (that's the next PR).
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Tag from '../components/Tag.astro';
+import { demos, statusLabels, type Demo } from '../data/demos';
+
+const email = 'hi@damiano.dev';
+
+const know = [
+  {
+    heading: 'IT foundations',
+    items: [
+      ['Identity', 'Okta (Certified Administrator), SAML, OIDC, SCIM, joiner/mover/leaver lifecycle, identity work through acquisitions.'],
+      ['Devices', 'Jamf Pro (200 and 300 certified).'],
+      ['Workspace and collaboration', 'Google Workspace.'],
+      ['Security and compliance', 'Zero Trust architecture, SOC 2 ownership, working directly with auditors in SOC 2 and ISO fieldwork.'],
+      ['Network', 'Cisco Meraki.'],
+    ],
+  },
+  {
+    heading: 'Agentic IT',
+    items: [
+      ['Where agents belong', 'Judgment, exceptions, auditing and making sense of logs. Not ripping out deterministic workflows that already work.'],
+      ['Agent identity', 'Each agent gets its own named account in each system, and short delegated tokens. Never a borrowed admin login.'],
+      ['Governance', 'Tiers set by how reversible an action is, an app registry kept as data, approvals with signed receipts, an audit trail no agent can destroy.'],
+      ['Verification', 'A reconciler that checks the work instead of trusting the agent. Evals with planted prompt injections.'],
+      ['Across stacks', 'The method above is built to carry over to Okta or Entra, Google or Microsoft, Bedrock, Copilot or self-hosted models.'],
+    ],
+  },
+];
+
+const steps = [
+  'Deterministic first: automate what plain code can do safely.',
+  'Tier every action by reversibility.',
+  'Put every system in a registry: owner, administrator, what the agent may do there.',
+  'Approvals and receipts for anything above the tier the owner allows.',
+  'A reconciler verifies the end state. The agent handles the exceptions.',
+];
+
+const record = [
+  'Built the IT department at ActiveCampaign, including its IT and security policies.',
+  'Rolled out Okta there with automation: 95% of employees enrolled within 5 business days.',
+  'Worked directly with external auditors through SOC 2 and ISO fieldwork.',
+];
+
+// Button order and text. The first link a demo has gets the magenta button.
+const linkLabels: [keyof Demo['links'], string][] = [
+  ['try', 'Try it'],
+  ['project', 'Project page'],
+  ['writeup', 'Write-up'],
+  ['repo', 'Repo'],
+];
+const linksFor = (demo: Demo) =>
+  linkLabels.flatMap(([key, label]) => (demo.links[key] ? [{ href: demo.links[key]!, label }] : []));
+const list = (items: string[]) => (items.length ? items.join(', ') : 'none');
+---
+
+<Base
+  title="Work · damiano.dev"
+  description="Skylar Damiano on agentic IT: where agents belong in an IT stack, how an engagement works, and demos you can try."
+  width="article"
+>
+  <PageHeader
+    kicker="Work"
+    title="Skylar Damiano: agentic IT"
+    lede="I know where agents belong in an IT stack and where they don't, and I can give one real authority without losing control of it."
+  >
+    <p class="work-model">
+      I work like a forward deployed engineer. I build your first agentic workflow with your IT team, you build the
+      second with me watching, and you build the third without me.
+    </p>
+    <p class="actions">
+      <a class="button button--accent" href="#demos">See the demos <span aria-hidden="true">↓</span></a>
+      <a class="button" href="#contact">Get in touch <span aria-hidden="true">↓</span></a>
+    </p>
+  </PageHeader>
+
+  <section class="work-section" aria-labelledby="know">
+    <h2 id="know">What I know</h2>
+    <div class="columns">
+      {know.map((col) => (
+        <div>
+          <h3>{col.heading}</h3>
+          <dl>
+            {col.items.map(([term, detail]) => (
+              <>
+                <dt>{term}</dt>
+                <dd>{detail}</dd>
+              </>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="work-section" aria-labelledby="engagement">
+    <h2 id="engagement">How an engagement works</h2>
+    <ol class="entry-list">
+      {steps.map((step) => (
+        <li>
+          <div class="entry entry--static"><p>{step}</p></div>
+        </li>
+      ))}
+    </ol>
+    <p>
+      Same handover as up top: the first one together, the second with me watching, the third on your own. I'm
+      selling enablement, not dependency.
+    </p>
+  </section>
+
+  <section class="work-section" aria-labelledby="record">
+    <h2 id="record">Track record</h2>
+    <ul>
+      {record.map((fact) => <li>{fact}</li>)}
+    </ul>
+    <p><a href="/resume">Full resume <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <section class="work-section" id="demos" aria-labelledby="demos-heading">
+    <h2 id="demos-heading">Demos</h2>
+    <p>
+      Said plainly: the helpdesk agent acts on no real system. The lifecycle agent acts on mocks. netstack is the
+      only one on real infrastructure, and it's a home network.
+    </p>
+    <ul class="entry-list">
+      {demos.map((demo) => {
+        const links = linksFor(demo);
+        return (
+          <li>
+            <article class="entry entry--static">
+              <h3>{demo.name}</h3>
+              <p class="status"><Tag>{statusLabels[demo.status]}</Tag></p>
+              <p class="summary">{demo.summary}</p>
+              <p><span class="label">Proves</span> {demo.proves}</p>
+              <p class="summary">
+                <span class="label">Real</span> {list(demo.real)}.{' '}
+                <span class="label">Simulated</span> {list(demo.simulated)}.
+              </p>
+              {links.length > 0 && (
+                <p class="actions">
+                  {links.map((link, i) => (
+                    <a
+                      class:list={['button', { 'button--accent': i === 0 }]}
+                      href={link.href}
+                      aria-label={`${link.label}: ${demo.name}`}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </p>
+              )}
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section class="work-section" id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Get in touch</h2>
+    <p>
+      If you're working out where agents fit in your IT stack, or you're hiring someone to do that, I'd like to hear
+      about it.
+    </p>
+    <p class="actions"><a class="button button--accent" href={`mailto:${email}`}>{email}</a></p>
+  </section>
+</Base>

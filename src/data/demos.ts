@@ -85,6 +85,43 @@ export function parseDemos(input: unknown): Demo[] {
   return input as Demo[];
 }
 
-const entries: Demo[] = [];
+const entries: Demo[] = [
+  {
+    id: 'helpdesk-agent',
+    name: 'Helpdesk agent',
+    summary: 'An IT helpdesk agent whose every action is governed in code.',
+    proves: 'Who asked, who acted for them, who approved, all enforced in code. Approval needs a different person.',
+    status: 'live',
+    real: ['model', 'governance code', 'audit trail', 'evals'],
+    simulated: ['company', 'people', 'devices', 'runbooks'],
+    links: { try: 'https://hddemo.damiano.dev', repo: 'https://github.com/gayrobot/helpdesk-agent' },
+    stack: ['Claude', 'Okta', 'Cloudflare Workers'],
+  },
+  {
+    id: 'identity-lifecycle-agent',
+    name: 'Identity lifecycle agent',
+    // Draft: the proposal has no summary for this one.
+    summary: 'An agent for identity lifecycle work, starting with leavers.',
+    proves:
+      'An Okta leaver event starts it; plain code does what it safely can; the agent chases the exceptions in systems other departments own.',
+    status: 'in-build',
+    real: ['model', 'governance code'],
+    simulated: ['mock apps', 'simulated days'],
+    links: {}, // repo is private; a replay link goes here when the first one is published
+    stack: ['Okta'],
+  },
+  {
+    id: 'netstack',
+    name: 'netstack',
+    summary: 'My home network, with an AI agent managing it.',
+    proves:
+      "An agent running a real network under rules it can't loosen: read freely, ask before every write, fresh backup before risky actions.",
+    status: 'real-system',
+    real: ['a home network'],
+    simulated: [],
+    links: { project: '/projects/netstack', repo: 'https://github.com/gayrobot/netstack' },
+    stack: ['Claude Code', 'MCP', 'UniFi'],
+  },
+];
 
 export const demos: Demo[] = parseDemos(entries);
