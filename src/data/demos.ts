@@ -100,7 +100,6 @@ const entries: Demo[] = [
   {
     id: 'identity-lifecycle-agent',
     name: 'Identity lifecycle agent',
-    // Draft: the proposal has no summary for this one.
     summary: 'An agent for identity lifecycle work, starting with leavers.',
     proves:
       'An Okta leaver event starts it; plain code does what it safely can; the agent chases the exceptions in systems other departments own.',
