@@ -103,10 +103,11 @@ const entries: Demo[] = [
     summary: 'An agent for identity lifecycle work, starting with leavers.',
     proves:
       'An Okta leaver event starts it; plain code does what it safely can; the agent chases the exceptions in systems other departments own.',
-    status: 'in-build',
-    real: ['model', 'governance code'],
-    simulated: ['mock apps', 'simulated days'],
-    links: {}, // repo is private; a replay link goes here when the first one is published
+    status: 'replay',
+    // The replays use hand-written transcripts for the agent's side; no model runs in them.
+    real: ['tool gate', 'rules'],
+    simulated: ['company', 'people', 'systems', 'time', "the agent's turns (hand-written transcripts)"],
+    links: { try: 'https://lifecycle.damiano.dev' }, // repo is private
     stack: ['Okta'],
   },
   {

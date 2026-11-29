@@ -17,8 +17,8 @@ engagement works, and the demos. This page is the build story.
   resume, LinkedIn and interviews.
 - **Demos.** Agents built to show the governance working. The
   [helpdesk agent](/projects/helpdesk-agent) is live, the identity lifecycle
-  agent is in build, and [netstack](/projects/netstack) runs my real home
-  network.
+  agent has replays at [lifecycle.damiano.dev](https://lifecycle.damiano.dev),
+  and [netstack](/projects/netstack) runs my real home network.
 - **Test lab.** lab.damiano.dev, a neutral shell for demos and replays. It
   isn't up yet. Until it is, /work is the index.
 
@@ -37,7 +37,9 @@ different part of it under pressure:
   system.
 - **The identity lifecycle agent** starts from an Okta leaver event. Plain
   code does what it safely can, and the agent chases the exceptions in systems
-  other departments own. It runs against mock apps over simulated days.
+  other departments own. Its replays run hand-written transcripts through the
+  real tool gate and rules, against mock systems in simulated time. No model
+  runs in them.
 
 ## Built with Claude Code, under gates
 
