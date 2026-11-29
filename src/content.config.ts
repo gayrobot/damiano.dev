@@ -18,7 +18,7 @@ const project = z
   .strict();
 
 // A job has either a flat list of bullets or headed groups of them, not both,
-// or only projects (e.g. the sabbatical, where the projects are the work).
+// or only projects (e.g. independent work, where the projects are the work).
 const job = z
   .object({
     role: z.string().min(1),

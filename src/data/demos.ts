@@ -94,7 +94,7 @@ const entries: Demo[] = [
     status: 'live',
     real: ['model', 'governance code', 'audit trail', 'evals'],
     simulated: ['company', 'people', 'devices', 'runbooks'],
-    links: { try: 'https://hddemo.damiano.dev', repo: 'https://github.com/gayrobot/helpdesk-agent' },
+    links: { try: 'https://hddemo.damiano.dev', project: '/projects/helpdesk-agent', repo: 'https://github.com/gayrobot/helpdesk-agent' },
     stack: ['Claude', 'Okta', 'Cloudflare Workers'],
   },
   {

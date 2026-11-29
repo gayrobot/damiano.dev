@@ -19,12 +19,14 @@ summary: >-
   automate onboarding, offboarding, and SaaS lifecycle with Okta Workflows, the Workday API, Bash,
   and PowerShell. I own SOC 2 evidence as a control owner, have led identity integration across
   five acquisitions, and use Claude Code daily to automate operations under change control.
+  Since 2025 I've been building heroic.versRADIO, my DJ company, and since August 2026 I've been
+  building governed AI agents for IT.
 
 experience:
-  - role: "Career Sabbatical: Independent Technical Upskilling"
+  - role: "Independent: Agentic IT"
     company: Self-directed
     location: Chicago, IL
-    start: 2025-01
+    start: 2026-08
     end: present
     projects:
       - name: netstack
@@ -42,11 +44,12 @@ experience:
           - "Building a personal site where an AI agent proposes every change as a pull request and I review and merge; the real project is the harness of checks, permissions, and policies that lets an agent change the site safely"
           - "Astro static site with a schema-validated resume, so bad data fails the build; branch protection on main; GitHub Actions deploys every merge to Cloudflare Workers, posts a preview URL on each PR, and runs link, Lighthouse, content-lint, and privacy checks"
 
-  - role: Professional DJ
+  - role: Founder and DJ
     company: heroic.versRADIO LLC
     start: 2025-01
     end: present
     bullets:
+      - "Spent 2025 building heroic.versRADIO, my DJ company and live show"
       - "Headlined the Saturday night rave at Anime Central 2026 and kicked off the world tour for Japanese artist kors k's 25th anniversary"
       - "Ran a monthly party at a local club and created a streaming channel"
 
