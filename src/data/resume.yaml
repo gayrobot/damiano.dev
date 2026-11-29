@@ -121,7 +121,7 @@ skills:
   - group: "Identity & SaaS"
     items: ["Okta (Certified Administrator; SSO, SCIM, Workflows)", Entra ID/AD, Microsoft 365, Google Workspace, "Atlassian (Jira, Confluence, JSM)", Slack, Zoom, SAML, OIDC, FIDO2/WebAuthn, conditional access, privileged access management, 1Password, SPF/DKIM/DMARC, license and vendor management]
   - group: "AI & Agents"
-    items: [Claude Code, MCP servers, Claude skills, CLAUDE.md guardrails, agent change control, Slack AI, Zoom AI, ChatGPT, Gemini]
+    items: [Claude Code, Hermes, MCP servers, Claude skills, CLAUDE.md guardrails, agent change control, ChatGPT Enterprise administration, Slack AI, Zoom AI, Gemini]
   - group: "Endpoint & Network"
     items: [Jamf Pro (200 & 300), Kandji, Intune, Windows Autopilot, macOS zero-touch (ABM), FileVault and BitLocker, policy enforcement and scripted remediation, Cisco Meraki, Ubiquiti UniFi, DNS, VPN and firewall (home stack), dual-WAN]
   - group: "Security & Compliance"
