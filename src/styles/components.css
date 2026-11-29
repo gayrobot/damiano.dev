@@ -260,8 +260,8 @@ a.tile:hover .tile-title { color: var(--color-accent); }
 .work-section { margin-top: var(--space-12); }
 .work-section > h2 { margin-top: 0; padding-top: var(--space-3); border-top: var(--rule-heavy) solid var(--color-rule); }
 .work-section > p, .work-section > ul, .work-model { max-width: var(--measure-article); }
-.work-section .actions, .page-header .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.work-section .actions .button, .page-header .actions .button { gap: var(--space-2); }
+.work-section .actions, .work-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.work-section .actions .button, .work-actions .button { gap: var(--space-2); }
 .work-section a.button[href^='mailto:'] { text-transform: none; letter-spacing: normal; }
 .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
 .columns h3 { margin-top: 0; }
