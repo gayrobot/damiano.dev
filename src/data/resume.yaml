@@ -43,7 +43,6 @@ experience:
         bullets:
           - "The whole demo Okta tenant as code with OpenTofu: users, groups, apps, a custom authorization server, an external OIDC identity provider with routing rules, sign-in and enrollment policies, and SCIM with Group Push"
       - name: savory-wiki
-        url: https://wiki.damiano.dev
         bullets:
           - "A SCIM 2.0 server on Cloudflare Workers and D1 that Okta provisions, tested against recorded Okta and Entra requests; deactivation revokes sessions and writes an audit record in one transaction"
       - name: netstack
