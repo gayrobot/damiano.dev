@@ -8,7 +8,7 @@
 # Dates are YYYY-MM; `end` can also be `present`.
 
 name: Skylar Damiano
-headline: "Senior Systems Administrator & IT Engineer | Identity (Okta) | Endpoint (Jamf, Intune) | Automation | SOC 2"
+headline: "IT Systems Engineer | Identity (Okta, Google Workspace) & Identity as Code | Governed AI Agents for IT | Endpoint (Jamf, Kandji) | SOC 2"
 location: Chicago, IL
 email: skylardamiano@gmail.com
 summary: >-
@@ -16,11 +16,11 @@ summary: >-
   and SaaS for high-growth, remote-first companies, most recently as Staff Systems Administrator
   at NerdWallet. I own Okta (Certified Administrator), Google Workspace, Entra ID, and Microsoft
   365; manage Mac and Windows fleets with Jamf Pro (200 & 300 certified), Intune, and Kandji; and
-  automate onboarding, offboarding, and SaaS lifecycle with Okta Workflows, the Workday API, Bash,
-  and PowerShell. I own SOC 2 evidence as a control owner, have led identity integration across
-  five acquisitions, and use Claude Code daily to automate operations under change control.
-  Since 2025 I've been building heroic.versRADIO, my DJ company, and since August 2026 I've been
-  building governed AI agents for IT.
+  automate onboarding, offboarding, and SaaS lifecycle with Okta Workflows, the Workday API, and
+  Bash. I own SOC 2 and ISO identity evidence as a control owner and have led identity integration
+  across five acquisitions. Since 2025 I've been building heroic.versRADIO, my DJ company, and
+  since August 2026 I've been building governed AI agents for IT, with the Okta tenant behind them
+  managed entirely as code. My rule: make systems more secure and easier to use at the same time.
 
 experience:
   - role: "Independent: Agentic IT"
@@ -28,28 +28,38 @@ experience:
     location: Chicago, IL
     start: 2026-08
     end: present
+    bullets:
+      - "Built three IT agent demos on one governance model, published at damiano.dev/work: tier actions by how reversible they are, ask before anything above the allowed tier, record who did what, and let plain code do what it safely can;Claude Code builds behind pull-request review and CI gates; the shared governance code (audit hash chain, single-use approval receipts, scoped agent tokens) is public as demo-agent-governance"
     projects:
+      - name: helpdesk-agent
+        url: https://hddemo.damiano.dev
+        bullets:
+          - "Live IT helpdesk agent on the Claude API, running as a TypeScript Cloudflare Worker; Okta sign-in (OIDC with PKCE) and an agent app for On-Behalf-Of token exchange; every write needs approval from a different person, privileged groups are refused, every call lands in a hash-chained audit log, and a 62-ticket eval suite checks it never writes without approval"
+      - name: identity-lifecycle-agent
+        url: https://lifecycle.damiano.dev
+        bullets:
+          - "An Okta leaver event starts it: plain code removes the access it safely can, and the agent chases the exceptions through a tool gate; an 11-case eval suite ran live against Claude Opus 5.5 under a spend cap, failures included"
+      - name: okta-terraform
+        bullets:
+          - "The whole demo Okta tenant as code with OpenTofu: users, groups, apps, a custom authorization server, an external OIDC identity provider with routing rules, sign-in and enrollment policies, and SCIM with Group Push"
+      - name: savory-wiki
+        url: https://wiki.damiano.dev
+        bullets:
+          - "A SCIM 2.0 server on Cloudflare Workers and D1 that Okta provisions, tested against recorded Okta and Entra requests; deactivation revokes sessions and writes an audit record in one transaction"
       - name: netstack
         url: https://github.com/gayrobot/netstack
         bullets:
-          - "Designed and run a governed change process for an AI agent that manages my home network (gateway, NAS, and VM host through MCP servers): separate read and write accounts, owner approval on every write, a four-tier risk model, change windows that refuse to open without a fresh verified backup, and a git log of every proposal; automated nightly encrypted backups with verified restores"
-          - "Shipped first-party Python tools built with Claude Code (stdlib MCP servers, a tool that rotates 1Password service-account tokens into the macOS Keychain, a write gate for agent connections), each with offline unit tests that run in CI on GitHub Actions; vetted and pinned every third-party MCP server before use"
+          - "The same model on real infrastructure: an AI agent manages my home network (gateway, NAS, and VM host through MCP servers) with separate read and write accounts, owner approval on every write, a four-tier risk model, and change windows that refuse to open without a fresh verified backup; first-party Python tools with unit tests in CI, and every third-party MCP server vetted and pinned"
       - name: ridewaits.com
         url: https://ridewaits.com
         bullets:
-          - "Built and run ridewaits.com, a live site that serves theme park wait times to AI agents: a TypeScript Cloudflare Worker with a markdown version of every page, zod-validated upstream data, and auto-deploy through CI; an agent-as-user eval checks that assistants answer correctly from the deployed site"
-          - "Set the repo up for agents to build with little supervision (harness engineering): a feature list agents can only mark passing with evidence, per-session handoff logs, hooks that block on failing typecheck, lint, or tests, a custom lint rule enforcing architecture layers, an independent reviewer agent, and a privacy scan in CI"
-      - name: damiano.dev
-        bullets:
-          - "Building a personal site where an AI agent proposes every change as a pull request and I review and merge; the real project is the harness of checks, permissions, and policies that lets an agent change the site safely"
-          - "Astro static site with a schema-validated resume, so bad data fails the build; branch protection on main; GitHub Actions deploys every merge to Cloudflare Workers, posts a preview URL on each PR, and runs link, Lighthouse, content-lint, and privacy checks"
+          - "A live site that serves theme park wait times to AI agents, built by Claude Code agents in a harness of blocking hooks, an independent reviewer agent, and a privacy scan in CI"
 
   - role: Founder and DJ
     company: heroic.versRADIO LLC
     start: 2025-01
     end: present
     bullets:
-      - "Spent 2025 building heroic.versRADIO, my DJ company and live show"
       - "Headlined the Saturday night rave at Anime Central 2026 and kicked off the world tour for Japanese artist kors k's 25th anniversary"
       - "Ran a monthly party at a local club and created a streaming channel"
 
@@ -63,16 +73,15 @@ experience:
         bullets:
           - "Automated account activation and deactivation with Okta Workflows and the Workday API, with Workday as the source of truth for Okta; replaced a manual IT task that took about 2 hours a week with a background process, so onboarding and offboarding run automatically"
           - "Led the migration of onboarding and offboarding automations from BetterCloud to Okta Workflows with little oversight: mapped what each platform did, cut what was redundant, moved the rest, and saved thousands of dollars in tool spend"
-          - "Owned monitoring and alerting for production Okta Workflows automations: failures routed by severity to Slack notifications or to tickets, so issues were triaged and resolved without manual checking"
-          - "Used ChatGPT to parse data into Okta Workflows and to review Dropbox security logs without a SIEM; wrote Bash and PowerShell automation for provisioning and compliance"
+          - "Owned monitoring for production Okta Workflows, routing failures by severity to Slack or tickets"
+          - "Implemented Okta Identity Governance in a year-long, cross-functional program and designed the framework for access certifications and self-serve access requests, with least privilege as the default for critical resources"
           - "Owned Okta and Google Workspace identity: SSO (SAML/OIDC), SCIM provisioning, group and role models, MFA, conditional access, and privileged access management; administered 1Password and email authentication (SPF, DKIM, DMARC); rolled out phishing-resistant MFA (FIDO2/WebAuthn) and device trust"
-          - "Owned identity and access evidence for SOC 2 as a control owner: access reviews, entitlement cleanup, and audit-ready reporting; built Jira Service Management workflows that held up in quarterly SOC 2 audits"
+          - "Owned identity and access evidence for SOC 2 and ISO audits as a control owner, working directly with external auditors: access reviews, entitlement cleanup, and audit-ready reporting; built Jira Service Management workflows that held up in quarterly SOC 2 audits"
           - "Enabled and configured Slack AI and Zoom AI and administered ChatGPT; led identity, endpoint, and security integration across five mergers and acquisitions"
       - heading: "Endpoint Management & End-User Support"
         bullets:
-          - "Ran the Mac and Windows fleet with Jamf Pro, Kandji, and Intune: zero-touch provisioning (Apple Business Manager and Windows Autopilot), configuration profiles, patching, OS upgrades, and security baselines, with FileVault (macOS) and BitLocker (Windows) disk encryption enforced at fleet scale; kept Jamf scripts and configuration under version control in GitHub; completed a full Kandji-to-Jamf Pro migration"
-          - "Introduced Torii (SaaS management, now part of SailPoint) to NerdWallet to discover and govern SaaS applications"
-          - "Supported a fully remote workforce through Jira Service Management; documented runbooks so other teams could operate what was built; built out office IT and network infrastructure for NerdWallet offices"
+          - "Ran the Mac and Windows fleet with Jamf Pro, Kandji, and Intune: zero-touch provisioning (Apple Business Manager), configuration profiles, CrowdStrike, patching, OS upgrades, and security baselines, with FileVault (macOS) and BitLocker (Windows) disk encryption enforced at fleet scale; kept Jamf scripts and configuration under version control in GitHub; completed a full Kandji-to-Jamf Pro migration"
+          - "Introduced Torii (SaaS management, now part of SailPoint) to govern SaaS apps and spend; supported a fully remote workforce through Jira Service Management; documented runbooks so other teams could operate what was built; built out office IT and network infrastructure for NerdWallet offices"
 
   - role: IT Specialist
     company: ActiveCampaign
@@ -80,10 +89,9 @@ experience:
     start: 2018-06
     end: 2020-04
     bullets:
-      - "Rolled out Okta and Google Workspace identity to a 560+ person company as the primary IT owner, using automation to get 95% of employees enrolled within 5 business days; owned SSO, MFA, provisioning, and SOC 2 control evidence"
+      - "Built the IT department as its sole admin, including IT and security policies; rolled out Okta and Google Workspace identity to the 560+ person company, using automation to get 95% of employees enrolled within 5 business days; owned SSO, MFA, provisioning, and SOC 2 control evidence"
       - "Built production Zapier automation that onboarded devices from the company CRM; featured in a Zapier customer article"
-      - "Managed IT asset inventory and hardware lifecycle for the office and remote staff; administered Proofpoint email security"
-      - "Supported office network equipment, including Cisco Meraki, and shared-space technology for a growing Chicago office; managed Chrome Enterprise and Jamf Pro"
+      - "Managed IT assets and hardware lifecycle, Cisco Meraki office networking, Chrome Enterprise, Jamf Pro, and Proofpoint email security for a growing Chicago office and remote staff"
       - "Managed endpoint security and compliance with Jamf and scripting automation; implemented AWS infrastructure using Terraform to support internal tooling"
 
   - role: Senior Help Desk Technician
@@ -92,8 +100,7 @@ experience:
     start: 2016-04
     end: 2018-05
     bullets:
-      - "Escalation point for identity, endpoint, and access issues; supported access reviews and mentored junior technicians"
-      - "Tracked hardware asset inventory and device assignments across the organization; supported Proofpoint email security administration"
+      - "Escalation point for identity, endpoint, and access issues; supported access reviews, asset tracking, and Proofpoint; mentored junior technicians"
 
   - role: Help Desk Consultant
     company: University of Wisconsin–Milwaukee
@@ -117,12 +124,10 @@ certifications:
 
 skills:
   - group: "Automation & IaC"
-    items: [Okta Workflows, Workday API, REST APIs and webhooks, Bash/zsh, PowerShell, Python and TypeScript (built with Claude Code), Terraform (AWS), Zapier, Git/GitHub, Docker (Home Assistant)]
+    items: [Okta Workflows, GAM, Workday API, REST APIs and webhooks, Bash/zsh, Python and TypeScript (built with Claude Code), "Terraform and OpenTofu (Okta provider; AWS)", GitHub Actions, "Cloudflare Workers, D1 and Durable Objects", Zapier, Docker]
   - group: "Identity & SaaS"
-    items: ["Okta (Certified Administrator; SSO, SCIM, Workflows)", Entra ID/AD, Microsoft 365, Google Workspace, "Atlassian (Jira, Confluence, JSM)", Slack, Zoom, SAML, OIDC, FIDO2/WebAuthn, conditional access, privileged access management, 1Password, SPF/DKIM/DMARC, license and vendor management]
+    items: ["Okta (Certified Administrator; SSO, SCIM, Workflows, Identity Governance)", Entra ID/AD, Microsoft 365, Google Workspace, SAML, OIDC, FIDO2/WebAuthn, conditional access, privileged access, 1Password, SPF/DKIM/DMARC, Proofpoint, SOC 2 and access reviews]
   - group: "AI & Agents"
-    items: [Claude Code, Hermes, MCP servers, Claude skills, CLAUDE.md guardrails, agent change control, ChatGPT Enterprise administration, Slack AI, Zoom AI, Gemini]
+    items: [Claude API, Claude Code, agent evals, approval gates and audit logs, "agent identity (OAuth token exchange)", permission-aware RAG, Hermes, MCP servers, ChatGPT Enterprise administration, Slack AI, Zoom AI]
   - group: "Endpoint & Network"
-    items: [Jamf Pro (200 & 300), Kandji, Intune, Windows Autopilot, macOS zero-touch (ABM), FileVault and BitLocker, policy enforcement and scripted remediation, Cisco Meraki, Ubiquiti UniFi, DNS, VPN and firewall (home stack), dual-WAN]
-  - group: "Security & Compliance"
-    items: [Zero Trust, Proofpoint, Gmail routing rules, SPF/DKIM/DMARC, privileged access, disk encryption (FileVault/BitLocker), SOC 2 control ownership, access reviews, audit evidence, certificate renewals, Jira Service Management, vendor and MSP management, runbooks and documentation]
+    items: [Jamf Pro (200 & 300), Kandji, Intune, CrowdStrike, Apple Business Manager, FileVault, BitLocker, Meraki, UniFi]
