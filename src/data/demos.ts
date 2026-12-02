@@ -125,6 +125,31 @@ const entries: Demo[] = [
     stack: ['Claude', 'Okta', 'Cloudflare Workers'],
   },
   {
+    id: 'savory-wiki',
+    name: 'Savory Air wiki',
+    summary: "A company wiki that Okta provisions over SCIM, with search that follows each person's access right now.",
+    proves:
+      'Okta is its only writer. Change someone’s groups and the helpdesk agent stops answering from pages they can no longer read.',
+    status: 'live',
+    // Sign-in is for the invented staff only, so a visitor sees the front page.
+    real: ['Okta org', 'SCIM provisioning', 'sign-in', 'retrieval checks', 'audit trail'],
+    simulated: ['company', 'people', 'pages'],
+    links: { try: 'https://wiki.damiano.dev' }, // repo is private
+    stack: ['Okta', 'SCIM', 'Cloudflare Workers', 'D1'],
+  },
+  {
+    id: 'endpoint-drift-agent',
+    name: 'Endpoint drift agent',
+    summary: "Savory Air's Mac settings live in Git and roll out in rings; an agent explains drift that code can't.",
+    proves:
+      'Fleet and osquery report what each Mac looks like; plain code halts a rollout that makes things worse, and the agent proposes fixes as pull requests a person reviews.',
+    status: 'in-build',
+    real: ['Fleet', 'osquery', 'two macOS VMs'],
+    simulated: ['company', 'the rest of the fleet', 'time'],
+    links: {}, // repo is private; nothing to open yet
+    stack: ['Fleet', 'osquery', 'Python'],
+  },
+  {
     id: 'netstack',
     name: 'netstack',
     summary: 'My home network, with an AI agent managing it.',
