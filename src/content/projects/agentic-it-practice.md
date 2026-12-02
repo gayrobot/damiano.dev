@@ -19,8 +19,9 @@ engagement works, and the demos. This page is the build story.
   [helpdesk agent](/projects/helpdesk-agent) is live, the identity lifecycle
   agent has replays at [lifecycle.damiano.dev](https://lifecycle.damiano.dev),
   and [netstack](/projects/netstack) runs my real home network.
-- **Test lab.** lab.damiano.dev, a neutral shell for demos and replays. It
-  isn't up yet. Until it is, /work is the index.
+- **Test lab.** lab.damiano.dev is where I start live runs, with the real
+  model and a real Okta org. It's private. /work is the one list of demos,
+  and each demo's own site explains only itself.
 
 ## One governance model, used three times
 
