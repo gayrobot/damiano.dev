@@ -111,6 +111,20 @@ const entries: Demo[] = [
     stack: ['Okta'],
   },
   {
+    id: 'hr-offboarding-agent',
+    name: 'HR offboarding agent',
+    summary: 'An HR person offboards a leaver by asking her own agent, with no IT ticket.',
+    proves:
+      'The agent only proposes; plain code checks the HR person and her authority in Okta before suspending the leaver, and logs who acted for whom.',
+    status: 'replay',
+    // The public replay is the scripted run: no model, and a fake Okta.
+    // The hosted run with the real model and real Okta is owner-only behind Access.
+    real: ['authority checks', 'rules', 'audit trail'],
+    simulated: ['company', 'people', 'HR system', 'Okta (in the replay)', "the agent's turns (scripted)"],
+    links: { try: 'https://lifecycle.damiano.dev/hr-offboarding/' }, // repo is private
+    stack: ['Claude', 'Okta', 'Cloudflare Workers'],
+  },
+  {
     id: 'netstack',
     name: 'netstack',
     summary: 'My home network, with an AI agent managing it.',
