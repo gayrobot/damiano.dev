@@ -150,6 +150,20 @@ const entries: Demo[] = [
     stack: ['Fleet', 'osquery', 'Python'],
   },
   {
+    id: 'cert-inventory',
+    name: 'cert-inventory',
+    summary: "A read-only inventory of a Mac's or server's certificates, checked against the NSA's post-quantum advisory.",
+    proves:
+      "Plain code first: rules are data that cite the advisory's page, and anything the tool can't read is listed for review, never passed over.",
+    status: 'real-system',
+    // No agent and no model. Test certificates were installed in the VM, which is
+    // a real macOS install; the tool's inputs are real certificates.
+    real: ['certificates from a macOS 27.2 VM', "Apple's and Chrome's root stores", 'TLS servers you name'],
+    simulated: [],
+    links: { project: '/projects/cert-inventory', repo: 'https://github.com/gayrobot/cert-inventory' },
+    stack: ['Python', 'osquery', 'cryptography'],
+  },
+  {
     id: 'netstack',
     name: 'netstack',
     summary: 'My home network, with an AI agent managing it.',
