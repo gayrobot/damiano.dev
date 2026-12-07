@@ -129,7 +129,8 @@ const list = (items: string[]) => (items.length ? items.join(', ') : 'none');
     <h2 id="demos-heading">Demos</h2>
     <p>
       Said plainly: the helpdesk agent acts on no real system. The lifecycle agent's replays run against mocks, with no model in them. netstack is the
-      only one on real infrastructure, and it's a home network.
+      only one on real infrastructure, and it's a home network. cert-inventory has no agent at all: it's the
+      plain-code step that comes first.
     </p>
     <ul class="entry-list">
       {demos.map((demo) => {
