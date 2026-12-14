@@ -25,7 +25,7 @@ The site is the fixture. **The real project is the harness**: the pipeline, chec
 
 ## Open decisions
 
-1. **Agent-in-CI.** Running Claude in GitHub Actions is billed per token through the Anthropic API, separate from the subscription, and authenticates with Workload Identity Federation rather than a stored key. **Default until decided:** Claude Code sessions do the building and open PRs; CI runs only checks that don't call Claude. Before any event-driven agent runs, set a monthly spend cap.
+1. **Agent-in-CI.** Running Claude in GitHub Actions is billed per token through the Anthropic API, separate from the subscription, and authenticates with Workload Identity Federation rather than a stored key. **Decided:** one scheduled job, the weekly link fix (`link-fix.yml`), with a monthly spend cap on its workspace. Otherwise Claude Code sessions do the building and open PRs, and CI checks don't call Claude. See `docs/open-decisions.md`.
 2. **Agent identity mechanism.** GitHub App (preferred: scoped, auditable, short-lived tokens) vs fine-grained PAT. Either way it's scoped to the one repo, with no admin rights and no push to `main`.
 
 ## Milestone 0 — walking skeleton
@@ -56,7 +56,7 @@ Built one at a time, each as its own PR:
 
 ### What Milestone 1 left behind
 
-- Each check is its own workflow in `.github/workflows/` (`ci`, `content`, `links`, `lighthouse`, `preview`) so PRs for new checks don't conflict. Configs live in `harness/` (`content-lint.yml`, `privacy.yml`) and `lighthouserc.json`.
+- Each check is its own workflow in `.github/workflows/` (`ci`, `content`, `links`, `lighthouse`, `preview`, `link-fix`) so PRs for new checks don't conflict. Configs live in `harness/` (`content-lint.yml`, `privacy.yml`) and `lighthouserc.json`.
 - Required checks on `main`: `build` and `privacy-gate`. The rest are advisory.
 - Path filtering for `build` and `deploy` happens inside the job, not with `on.paths`, so the required `build` check always reports. Non-required workflows use plain `paths`.
 - The privacy gate's specific terms live in the `PRIVACY_DENYLIST` secret (the repo is public). `harness/privacy.yml` allowlists the site's own `https://github.com/gayrobot/` URLs and the public emails.
@@ -139,4 +139,4 @@ scope: drudgery_only   # site, pipeline, chores. Not life or hobby advice.
 
 ## Out of scope for now
 
-Comments, analytics, a contact form, newsletter, DNS-as-code (Terraform), event-driven agent runs in CI.
+Comments, analytics, a contact form, newsletter, DNS-as-code (Terraform), event-driven agent runs in CI (the scheduled weekly link fix is the one exception).
