@@ -41,7 +41,7 @@ Running Claude inside GitHub Actions is billed per token through the Anthropic A
 How it works: on Mondays the `find` job builds the site and runs the link check. With no dead external links it stops there and never calls Claude. For each dead one (404/410, at most five a run), `scripts/fix-links.mjs` asks Claude (web search and fetch only) where the content lives now. The script checks the answer is a different https URL that answers 200, then edits it in `src/`. The `open-pr` job opens a PR as the agent App. Links Claude can't place are listed in the PR and the run summary for Skylar to decide. Nothing is removed automatically.
 
 Credentials, one per job:
-- `find` signs in to Claude with Workload Identity Federation. It has no environment, so its GitHub OIDC subject is `repo:gayrobot/damiano.dev:ref:refs/heads/main`. There is no Anthropic API key or secret.
+- `find` signs in to Claude with Workload Identity Federation. It has no environment, so its GitHub OIDC subject is `repo:gayrobot@59370426/damiano.dev@1438583583:ref:refs/heads/main` (this repo uses GitHub's immutable subject format, which adds the owner and repo IDs). There is no Anthropic API key or secret.
 - `open-pr` holds the App's private key in the `agent` environment and never calls Claude.
 
 ### Setup (once, by Skylar)
@@ -49,7 +49,7 @@ Credentials, one per job:
 Claude Console, under API keys, not Settings: open `https://platform.claude.com/keys/workload-identity` (needs the admin role) → **Connect workload** → **GitHub Actions**:
 1. **Issuer:** `https://token.actions.githubusercontent.com`.
 2. **Service account:** a new one, e.g. `damiano-dev-link-fix`, in one workspace. Set a monthly spend cap on that workspace.
-3. **Federation rule** (the wizard's fields): GitHub organization `gayrobot`, Repository `damiano.dev`, Branch / ref `refs/heads/main`, Organization numeric ID `59370426`. Allowed events must be `schedule` and `workflow_dispatch`, not the default "Only push" (the job never runs on push, so that setting would reject every run). Two events need **Advanced match options**, with the condition `claims.event_name in ["schedule", "workflow_dispatch"]`. Leaving the events open is unsafe even with the ref pinned, because `pull_request_target` runs also carry `refs/heads/main`.
+3. **Federation rule:** Subject pattern exactly `repo:gayrobot@59370426/damiano.dev@1438583583:ref:refs/heads/main`, with no `*`. Claim conditions `repository` `gayrobot/damiano.dev`, `repository_owner` `gayrobot`, `repository_owner_id` `59370426`, `ref` `refs/heads/main`. Workspace Default. The subject pattern field takes a literal subject, not a CEL expression. No event condition is needed: pull request runs get a subject ending in `:pull_request`, so they never match. If a sign-in fails, the Console's Authentication events tab gives the reason (`match_subject_prefix` means the subject is wrong).
 4. Note the rule ID (`fdrl_...`) and the organization ID.
 
 GitHub → the repo → **Settings**:

@@ -5,7 +5,7 @@
 #
 # Two jobs, so each holds only one credential:
 # - find: signs in to Claude with Workload Identity Federation. No environment,
-#   so its GitHub OIDC subject is repo:gayrobot/damiano.dev:ref:refs/heads/main,
+#   so its GitHub OIDC subject is repo:gayrobot@59370426/damiano.dev@1438583583:ref:refs/heads/main,
 #   the only subject the federation rule accepts. No Anthropic API key exists.
 # - open-pr: holds the App's private key (environment "agent", main only) and
 #   never talks to Claude.
