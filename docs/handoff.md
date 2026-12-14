@@ -25,7 +25,7 @@ The site is the fixture. **The real project is the harness**: the pipeline, chec
 
 ## Open decisions
 
-1. **Agent-in-CI.** Running Claude in GitHub Actions needs an Anthropic API key, billed per token, separate from the subscription. **Default until decided:** Claude Code sessions do the building and open PRs; CI runs only checks that don't call Claude. Before any event-driven agent runs, set a monthly spend cap.
+1. **Agent-in-CI.** Running Claude in GitHub Actions is billed per token through the Anthropic API, separate from the subscription, and authenticates with Workload Identity Federation rather than a stored key. **Default until decided:** Claude Code sessions do the building and open PRs; CI runs only checks that don't call Claude. Before any event-driven agent runs, set a monthly spend cap.
 2. **Agent identity mechanism.** GitHub App (preferred: scoped, auditable, short-lived tokens) vs fine-grained PAT. Either way it's scoped to the one repo, with no admin rights and no push to `main`.
 
 ## Milestone 0 — walking skeleton

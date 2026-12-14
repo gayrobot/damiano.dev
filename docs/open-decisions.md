@@ -34,12 +34,12 @@ Later, when something in CI should act as the agent (including swapping the PAT 
 
 ## 2. Agent-in-CI
 
-Running Claude inside GitHub Actions needs an Anthropic API key, billed per token and separate from the subscription.
+Running Claude inside GitHub Actions is billed per token through the Anthropic API, separate from the subscription. It authenticates with Workload Identity Federation (the job's GitHub OIDC token), not a stored `sk-ant` key.
 
 **Recommendation: stay deferred.** Nothing in the current plan needs it. Level 0 is Claude Code sessions opening PRs, and CI checks (`build`, privacy gate, link check, Lighthouse, content lint, section check) deliberately don't call a model. Event-driven runs are listed as out of scope in the handoff.
 
 **Revisit when** a recurring chore shows up that the proposal policy (`harness/proposals.yml`) would justify automating, such as weekly link fixes (Level 2).
 
-**Before any agent run in CI:** set a monthly spend cap on the API key in the Anthropic console, store the key as an environment secret (like the Cloudflare tokens), and make the workflow open PRs only.
+**Before any agent run in CI:** in the Anthropic Console (Settings > Workload identity), add the issuer `https://token.actions.githubusercontent.com`, create a service account with a monthly spend cap, and add a federation rule whose subject only matches this repo on `main` (`repo:gayrobot/damiano.dev:ref:refs/heads/main`, or the `environment:` form if the job uses one). The job gets `id-token: write` and sets `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID` and `ANTHROPIC_IDENTITY_TOKEN_FILE`, with no `ANTHROPIC_API_KEY` set. The workflow opens PRs only.
 
 **Needed from Skylar:** nothing now. Reply "defer" to keep it as is.
