@@ -14,6 +14,7 @@ on:
       - package-lock.json
       - wrangler.jsonc
       - .nvmrc
+      - .npmrc
       - lighthouserc.json
       - .github/workflows/lighthouse.yml
 
