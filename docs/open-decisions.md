@@ -55,4 +55,4 @@ Claude Console, under API keys, not Settings: open `https://platform.claude.com/
 GitHub → the repo → **Settings**:
 5. **Secrets and variables → Actions → Variables:** add `ANTHROPIC_FEDERATION_RULE_ID` and `ANTHROPIC_ORGANIZATION_ID`. The workflow stays off until the rule ID variable exists.
 6. **Environments → New environment** `agent`. Deployment branches: `main` only. Add secret `AGENT_APP_PRIVATE_KEY` (the App's `.pem`) and variable `AGENT_APP_ID` = `5545163`.
-7. **Actions → Link fix → Run workflow** on `main` to test. The Console wizard's listener confirms the first token exchange.
+7. **Actions → Link fix → Run workflow** on `main` with **Only test the Claude sign-in** ticked. It signs in and looks up the model (no tokens used, nothing edited). A normal run only calls Claude when a link is dead.

@@ -5,6 +5,8 @@
 // person reviews the PR.
 //
 //   node scripts/fix-links.mjs <links.json> <summary.md>
+//   node scripts/fix-links.mjs --check-auth   (sign in and look up the model;
+//                                            no tokens used, nothing edited)
 //
 // In GitHub Actions it signs in with Workload Identity Federation: each token
 // exchange asks GitHub for a fresh OIDC token, since GitHub's tokens last about
@@ -19,7 +21,10 @@ const MODEL = 'claude-opus-5-5';
 const AUDIENCE = 'https://api.anthropic.com';
 
 const [reportPath, summaryPath] = process.argv.slice(2);
-if (!reportPath || !summaryPath) throw new Error('usage: fix-links.mjs <links.json> <summary.md>');
+const checkAuthOnly = reportPath === '--check-auth';
+if (!checkAuthOnly && (!reportPath || !summaryPath)) {
+  throw new Error('usage: fix-links.mjs <links.json> <summary.md> | --check-auth');
+}
 
 const githubIdentityToken = async () => {
   const url = `${process.env.ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${encodeURIComponent(AUDIENCE)}`;
@@ -39,6 +44,13 @@ const client = process.env.ACTIONS_ID_TOKEN_REQUEST_URL
       }),
     })
   : new Anthropic();
+
+if (checkAuthOnly) {
+  // Exchanges the GitHub token for an Anthropic one; the Models API costs nothing.
+  const model = await client.models.retrieve(MODEL);
+  console.log(`Signed in with ${process.env.ACTIONS_ID_TOKEN_REQUEST_URL ? 'Workload Identity Federation' : 'local credentials'}; ${model.id} is available.`);
+  process.exit(0);
+}
 
 const REPORT_TOOL = {
   name: 'report_replacement',
