@@ -49,7 +49,7 @@ Credentials, one per job:
 Claude Console, under API keys, not Settings: open `https://platform.claude.com/keys/workload-identity` (needs the admin role) → **Connect workload** → **GitHub Actions**:
 1. **Issuer:** `https://token.actions.githubusercontent.com`.
 2. **Service account:** a new one, e.g. `damiano-dev-link-fix`, in one workspace. Set a monthly spend cap on that workspace.
-3. **Federation rule:** subject exactly `repo:gayrobot/damiano.dev:ref:refs/heads/main`, with no trailing `*` (the wizard may suggest `repo:gayrobot/damiano.dev:*`, which also matches pull request runs, forks included). Audience `https://api.anthropic.com`. Leave the scope at its default.
+3. **Federation rule** (the wizard's fields): GitHub organization `gayrobot`, Repository `damiano.dev`, Branch / ref `refs/heads/main`, Organization numeric ID `59370426`. Allowed events must be `schedule` and `workflow_dispatch`, not the default "Only push" (the job never runs on push, so that setting would reject every run). Two events need **Advanced match options**, with the condition `claims.event_name in ["schedule", "workflow_dispatch"]`. Leaving the events open is unsafe even with the ref pinned, because `pull_request_target` runs also carry `refs/heads/main`.
 4. Note the rule ID (`fdrl_...`) and the organization ID.
 
 GitHub → the repo → **Settings**:
