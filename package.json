@@ -21,15 +21,15 @@
     "substack:draft": "node scripts/substack-draft.mjs"
   },
   "dependencies": {
-    "astro": "7.4.5",
+    "astro": "7.5.1",
     "yaml": "2.9.1"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "1.20.0",
     "@astrojs/check": "0.9.12",
-    "@lhci/cli": "0.16.0",
-    "@types/node": "24.19.2",
+    "@lhci/cli": "0.17.0",
+    "@types/node": "24.19.5",
     "typescript": "6.0.3",
-    "wrangler": "4.157.0"
+    "wrangler": "4.173.1"
   }
 }
