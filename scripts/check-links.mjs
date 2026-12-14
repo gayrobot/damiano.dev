@@ -2,7 +2,9 @@
 // Internal links must resolve to a built file (hard failure). External links
 // only fail on a definite 404/410; timeouts and 5xx are warnings, since a
 // flaky third-party site shouldn't block a merge.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+// With LINKS_JSON=<path>, also writes the dead external links there as
+// [{ url, status, pages }] for scripts/fix-links.mjs.
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const DIST = resolve('dist');
@@ -22,6 +24,7 @@ const internalExists = (path) => {
 };
 
 const failures = [];
+const deadExternal = [];
 const external = new Map(); // url -> pages it appears on
 const ATTR = /\b(?:href|src)\s*=\s*"([^"]*)"/g;
 
@@ -47,7 +50,10 @@ await Promise.all(
     try {
       let res = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(15000) });
       if (res.status === 405 || res.status === 403) res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(15000) });
-      if (res.status === 404 || res.status === 410) failures.push(`${pages[0]}: ${url} (${res.status})`);
+      if (res.status === 404 || res.status === 410) {
+        failures.push(`${pages[0]}: ${url} (${res.status})`);
+        deadExternal.push({ url, status: res.status, pages: [...new Set(pages)] });
+      }
       else if (!res.ok) warnings.push(`${url} answered ${res.status}`);
     } catch (e) {
       warnings.push(`${url} unreachable (${e.name})`);
@@ -55,6 +61,7 @@ await Promise.all(
   }),
 );
 
+if (process.env.LINKS_JSON) writeFileSync(process.env.LINKS_JSON, JSON.stringify(deadExternal, null, 2));
 for (const w of warnings) console.warn(`warning: ${w}`);
 if (failures.length) {
   console.error(`\n${failures.length} broken link(s):\n${failures.map((f) => `  ${f}`).join('\n')}`);

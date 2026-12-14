@@ -1,6 +1,6 @@
 # Open decisions
 
-Two decisions from the handoff are still Skylar's. Each has a recommendation; until Skylar picks, the stated default holds.
+Two decisions from the handoff, both now decided by Skylar. Each keeps its reasoning and setup steps.
 
 ## 1. Agent identity: GitHub App or fine-grained PAT
 
@@ -36,10 +36,23 @@ Later, when something in CI should act as the agent (including swapping the PAT 
 
 Running Claude inside GitHub Actions is billed per token through the Anthropic API, separate from the subscription. It authenticates with Workload Identity Federation (the job's GitHub OIDC token), not a stored `sk-ant` key.
 
-**Recommendation: stay deferred.** Nothing in the current plan needs it. Level 0 is Claude Code sessions opening PRs, and CI checks (`build`, privacy gate, link check, Lighthouse, content lint, section check) deliberately don't call a model. Event-driven runs are listed as out of scope in the handoff.
+**Decided (Skylar): one scheduled job, the weekly link fix** (`.github/workflows/link-fix.yml`). The link check fails often enough (3 of its last 20 runs) to meet the proposal policy's "recurs" bar. Everything else stays as before: Claude Code sessions open PRs, and the other CI checks don't call a model.
 
-**Revisit when** a recurring chore shows up that the proposal policy (`harness/proposals.yml`) would justify automating, such as weekly link fixes (Level 2).
+How it works: on Mondays the `find` job builds the site and runs the link check. With no dead external links it stops there and never calls Claude. For each dead one (404/410, at most five a run), `scripts/fix-links.mjs` asks Claude (web search and fetch only) where the content lives now. The script checks the answer is a different https URL that answers 200, then edits it in `src/`. The `open-pr` job opens a PR as the agent App. Links Claude can't place are listed in the PR and the run summary for Skylar to decide. Nothing is removed automatically.
 
-**Before any agent run in CI:** in the Anthropic Console (Settings > Workload identity), add the issuer `https://token.actions.githubusercontent.com`, create a service account with a monthly spend cap, and add a federation rule whose subject only matches this repo on `main` (`repo:gayrobot/damiano.dev:ref:refs/heads/main`, or the `environment:` form if the job uses one). The job gets `id-token: write` and sets `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID` and `ANTHROPIC_IDENTITY_TOKEN_FILE`, with no `ANTHROPIC_API_KEY` set. The workflow opens PRs only.
+Credentials, one per job:
+- `find` signs in to Claude with Workload Identity Federation. It has no environment, so its GitHub OIDC subject is `repo:gayrobot/damiano.dev:ref:refs/heads/main`. There is no Anthropic API key or secret.
+- `open-pr` holds the App's private key in the `agent` environment and never calls Claude.
 
-**Needed from Skylar:** nothing now. Reply "defer" to keep it as is.
+### Setup (once, by Skylar)
+
+Anthropic Console → **Settings** → **Workload identity** → **Connect workload** → **GitHub Actions**:
+1. **Issuer:** `https://token.actions.githubusercontent.com`.
+2. **Service account:** a new one, e.g. `damiano-dev-link-fix`, in one workspace. Set a monthly spend cap on that workspace.
+3. **Federation rule:** subject exactly `repo:gayrobot/damiano.dev:ref:refs/heads/main`, with no trailing `*` (the wizard may suggest `repo:gayrobot/damiano.dev:*`, which also matches pull request runs, forks included). Audience `https://api.anthropic.com`. Leave the scope at its default.
+4. Note the rule ID (`fdrl_...`) and the organization ID.
+
+GitHub → the repo → **Settings**:
+5. **Secrets and variables → Actions → Variables:** add `ANTHROPIC_FEDERATION_RULE_ID` and `ANTHROPIC_ORGANIZATION_ID`. The workflow stays off until the rule ID variable exists.
+6. **Environments → New environment** `agent`. Deployment branches: `main` only. Add secret `AGENT_APP_PRIVATE_KEY` (the App's `.pem`) and variable `AGENT_APP_ID` = `5545163`.
+7. **Actions → Link fix → Run workflow** on `main` to test. The Console wizard's listener confirms the first token exchange.
