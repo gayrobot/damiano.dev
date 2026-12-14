@@ -71,6 +71,9 @@ jobs:
         env:
           COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
           PUBLIC_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+      - name: Built output (security headers, no inline code)
+        if: steps.changes.outputs.site == 'true'
+        run: npm run test:build
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.changes.outputs.site == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
