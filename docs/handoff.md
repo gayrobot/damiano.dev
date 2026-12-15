@@ -60,7 +60,7 @@ Built one at a time, each as its own PR:
 - Required checks on `main`: `build` and `privacy-gate`. The rest are advisory.
 - Path filtering for `build` and `deploy` happens inside the job, not with `on.paths`, so the required `build` check always reports. Non-required workflows use plain `paths`.
 - The privacy gate's specific terms live in the `PRIVACY_DENYLIST` secret (the repo is public). `harness/privacy.yml` allowlists the site's own `https://github.com/gayrobot/` URLs and the public emails.
-- Preview deploys use the `preview` GitHub environment, with its own Cloudflare token separate from `production`. Preview URLs must stay switched on for the Worker.
+- Preview deploys use the `preview` GitHub environment, with its own Cloudflare token separate from `production`. `preview.yml` builds in `preview-build` (no token) and uploads in `preview` (the only job in that environment), the same split as `build`/`deploy` in `ci.yml`. Preview URLs must stay switched on for the Worker.
 - Lesson: don't stack PRs. A PR stacked on an unmerged branch can "merge" into that branch and never reach `main`.
 
 ## Milestone 2 — content model, drafts flow, and room to grow
