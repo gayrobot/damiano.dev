@@ -7,8 +7,12 @@
   "assets": {
     "directory": "./dist"
   },
-  // The custom domain (damiano.dev) is attached in Milestone 0 step 8, after DNS moves to Cloudflare.
-  // preview_urls serves per-PR aliases (pr-N-...) uploaded by .github/workflows/preview.yml.
-  "workers_dev": true,
+  // Production answers only on the custom domain (damiano.dev), so the zone's
+  // settings always apply. workers_dev: false turns off the production
+  // damiano-dev.<subdomain>.workers.dev route.
+  // preview_urls is set separately and must stay true: it serves the per-PR
+  // aliases (pr-N-...) uploaded by .github/workflows/preview.yml. Cloudflare
+  // defaults it to match workers_dev when omitted, so keep it explicit.
+  "workers_dev": false,
   "preview_urls": true
 }
