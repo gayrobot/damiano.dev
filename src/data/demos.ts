@@ -143,10 +143,10 @@ const entries: Demo[] = [
     summary: "Savory Air's Mac settings live in Git and roll out in rings; an agent explains drift that code can't.",
     proves:
       'Fleet and osquery report what each Mac looks like; plain code halts a rollout that makes things worse, and the agent proposes fixes as pull requests a person reviews.',
-    status: 'in-build',
+    status: 'replay',
     real: ['Fleet', 'osquery', 'two macOS VMs'],
     simulated: ['company', 'the rest of the fleet', 'time'],
-    links: {}, // repo is private; nothing to open yet
+    links: { try: 'https://driftagent.damiano.dev/' }, // repo is private
     stack: ['Fleet', 'osquery', 'Python'],
   },
   {
